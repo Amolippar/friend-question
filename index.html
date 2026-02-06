@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friend Question</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    }
+
+    .container {
+        text-align: center;
+        width: 100%;
+        max-width: 350px;
+    }
+
+    h1 {
+        font-size: 22px;
+        margin-bottom: 25px;
+    }
+
+    .buttons {
+        position: relative;
+        width: 100%;
+        height: 220px;
+        border-radius: 12px;
+    }
+
+    button {
+        padding: 12px 22px;
+        font-size: 18px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+    }
+
+    #yesBtn {
+        background-color: #4CAF50;
+        color: white;
+    }
+
+    #noBtn {
+        background-color: #f44336;
+        color: white;
+        position: absolute;
+        left: 120px;
+        top: 120px;
+        transition: left 0.25s, top 0.25s;
+    }
+
+    .message {
+        display: none;
+        animation: popIn 1s ease;
+    }
+
+    @keyframes popIn {
+        from {
+            opacity: 0;
+            transform: scale(0.7);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="questionBox">
+    <h1>“Are you my friend?” 🙂
+ 🤔</h1>
+
+    <div class="buttons" id="btnBox">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+</div>
+
+<div class="container message" id="messageBox">
+    <h1>आपण दोघे खूप चांगले मित्र आहोत ❤️</h1>
+    <h2>We both are very good friends 🤝</h2>
+</div>
+
+<!-- Sounds -->
+<audio id="moveSound" src="https://www.soundjay.com/button/sounds/button-16.mp3"></audio>
+<audio id="yesSound" src="https://www.soundjay.com/human/sounds/applause-8.mp3"></audio>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const box = document.getElementById("btnBox");
+
+    const moveSound = document.getElementById("moveSound");
+    const yesSound = document.getElementById("yesSound");
+
+    function moveButton() {
+        const boxRect = box.getBoundingClientRect();
+        const btnRect = noBtn.getBoundingClientRect();
+
+        const maxX = boxRect.width - btnRect.width;
+        const maxY = boxRect.height - btnRect.height;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+
+        moveSound.currentTime = 0;
+        moveSound.play();
+    }
+
+    // Desktop
+    noBtn.addEventListener("mouseover", moveButton);
+
+    // Mobile
+    noBtn.addEventListener("touchstart", moveButton);
+
+    yesBtn.addEventListener("click", () => {
+        yesSound.play();
+        document.getElementById("questionBox").style.display = "none";
+        document.getElementById("messageBox").style.display = "block";
+    });
+</script>
+
+</body>
+</html>
